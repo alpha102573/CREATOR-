@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>High Strangeness — Creator Automation System</title>
+  <meta name="description" content="AI-powered tools for creators. Shorts. Trends. Affiliate promos. Automated workflows." />
+  <style>
+    :root{
+      --bg0:#06050f; --bg1:#0b0a18; --card:#0f1026; --line:rgba(255,255,255,.12);
+      --txt:#f4f6ff; --mut:#aab0d6; --mut2:#7d84b6;
+      --a:#7c5cff; --b:#1ee9b6; --c:#46a6ff; --d:#ff3df2;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --r: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--txt);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1100px 520px at 18% -8%, rgba(124,92,255,.28), transparent 60%),
+        radial-gradient(900px 520px at 90% 10%, rgba(30,233,182,.22), transparent 60%),
+        radial-gradient(1000px 650px at 52% 120%, rgba(70,166,255,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      min-height:100vh;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:980px; margin:0 auto; padding:22px 16px 42px}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 14px; border:1px solid var(--line); border-radius: var(--r);
+      background: rgba(15,16,38,.55);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      position: sticky; top: 12px; z-index: 5;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:38px; height:38px; border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,61,242,.85), transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(124,92,255,.9), transparent 60%),
+        radial-gradient(circle at 50% 80%, rgba(30,233,182,.85), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    .brand h1{font-size:14px; margin:0; letter-spacing:.6px; font-weight:800}
+    .brand p{margin:2px 0 0; font-size:12px; color:var(--mut)}
+    .nav{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:10px 12px; border-radius: 14px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color:var(--txt);
+      font-weight:700; font-size:13px;
+    }
+    .btn:hover{background: rgba(255,255,255,.10)}
+    .btn.primary{
+      border:1px solid rgba(30,233,182,.32);
+      background: linear-gradient(135deg, rgba(30,233,182,.20), rgba(124,92,255,.18));
+    }
+    .btn.danger{
+      border:1px solid rgba(255,61,242,.28);
+      background: rgba(255,61,242,.08);
+    }
+    .grid{display:grid; grid-template-columns: 1.2fr .8fr; gap:16px; margin-top:16px}
+    @media (max-width: 860px){ .grid{grid-template-columns: 1fr} .topbar{position:relative; top:auto} }
+    .card{
+      border:1px solid var(--line); border-radius: var(--r);
+      background: rgba(15,16,38,.60);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .pad{padding:18px}
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:7px 10px; border-radius: 999px;
+      border:1px solid rgba(255,255,255,.16);
+      color: var(--mut);
+      background: rgba(255,255,255,.05);
+      font-size:12px; font-weight:700;
+    }
+    .hero h2{margin:12px 0 0; font-size:34px; line-height:1.05; letter-spacing:.2px}
+    .hero h2 .glow{
+      background: linear-gradient(90deg, var(--b), var(--c), var(--d));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow: 0 0 24px rgba(30,233,182,.12);
+    }
+    .hero p{margin:10px 0 0; color:var(--mut); font-size:14px; line-height:1.5}
+    .chips{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .chip{
+      padding:8px 10px; border-radius: 999px; font-size:12px; font-weight:800;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: var(--mut);
+    }
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+    .hr{height:1px; background: rgba(255,255,255,.12); margin:14px 0}
+    .mini{font-size:12px; color:var(--mut2); line-height:1.5}
+    .stat{display:flex; gap:12px; align-items:flex-start; margin-top:12px}
+    .dot{
+      width:10px; height:10px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(30,233,182,.4));
+      margin-top:5px;
+      box-shadow: 0 0 18px rgba(30,233,182,.25);
+    }
+    .rightTitle{font-size:14px; font-weight:900; margin:0}
+    .list{margin:10px 0 0; padding-left:16px; color:var(--mut); font-size:13px; line-height:1.6}
+    .footer{
+      margin-top:18px; padding:14px 16px; border:1px solid var(--line); border-radius: var(--r);
+      background: rgba(255,255,255,.04);
+      color: var(--mut2); font-size:12px;
+    }
+    .tag{
+      display:inline-flex; gap:6px; align-items:center;
+      padding:5px 9px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color: var(--mut);
+      font-weight:800; font-size:12px;
+      margin-left:6px;
+    }
+    .hidden{display:none !important}
+    .appBox{
+      margin-top:14px;
+      border:1px solid rgba(30,233,182,.25);
+      background: linear-gradient(135deg, rgba(30,233,182,.10), rgba(124,92,255,.08));
+      border-radius: var(--r);
+      padding:14px;
+    }
+    .appBox h3{margin:0 0 6px; font-size:14px}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .pill{
+      padding:8px 10px; border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.05);
+      color: var(--mut); font-weight:800; font-size:12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>HIGH STRANGENESS</h1>
+          <p>Creator Automation System <span class="tag" id="refTag">ref: —</span></p>
+        </div>
+      </div>
+      <div class="nav">
+        <a class="btn" href="index.html">Home</a>
+        <a class="btn" href="register.html" id="navRegister">Get access</a>
+        <a class="btn primary" href="login.html" id="navLogin">Sign in</a>
+        <button class="btn danger hidden" id="navLogout" type="button">Log out</button>
+      </div>
+    </div>
+
+    <div class="grid">
+
+      <div class="card hero">
+        <div class="pad">
+          <span class="kicker">⚡ Automate • Create • Monetize</span>
+          <h2>Turn ideas into <span class="glow">short-form revenue</span> — on autopilot.</h2>
+          <p>
+            This is your High Strangeness “creator OS”: a clean place to generate content pipelines,
+            track affiliate promos, and ship digital products fast.
+          </p>
+
+          <div class="chips">
+            <span class="chip">YouTube Shorts</span>
+            <span class="chip">TikTok Trends</span>
+            <span class="chip">Affiliate Promos</span>
+            <span class="chip">Digital Products</span>
+          </div>
+
+          <div class="ctaRow" id="ctaLoggedOut">
+            <a class="btn primary" href="register.html">Get access</a>
+            <a class="btn" href="login.html">Sign in</a>
+          </div>
+
+          <div class="appBox hidden" id="appArea">
+            <h3>✅ Member Area</h3>
+            <div class="mini" id="welcomeLine">Welcome.</div>
+            <div class="hr"></div>
+            <div class="row">
+              <span class="pill">Next: Stripe checkout</span>
+              <span class="pill">Next: Product pages</span>
+              <span class="pill">Next: Real authentication</span>
+            </div>
+            <div class="mini" style="margin-top:10px;">
+              For now this demo uses your browser storage so it works on GitHub Pages.
+              When you’re ready, we’ll connect Stripe + a real login.
+            </div>
+          </div>
+
+          <div class="footer">
+            Your “ref” parameter is saved and carried across pages for tracking.
+            (Example: <b>?ref=CREATOR</b>)
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="pad">
+          <p class="rightTitle">What you get (Phase 1)</p>
+          <div class="stat"><span class="dot"></span><div><b>Fast</b><div class="mini">No backend required to launch on GitHub Pages.</div></div></div>
+          <div class="stat"><span class="dot"></span><div><b>Clean</b><div class="mini">Mobile-first layout, readable, and sharp.</div></div></div>
+          <div class="stat"><span class="dot"></span><div><b>Ready</b><div class="mini">We’ll bolt on Stripe + product delivery next.</div></div></div>
+
+          <div class="hr"></div>
+
+          <p class="rightTitle">Next build steps</p>
+          <ul class="list">
+            <li>Add Stripe payment links or Checkout.</li>
+            <li>Add a “Products” section + downloads.</li>
+            <li>Swap demo login for real auth.</li>
+          </ul>
+
+          <div class="hr"></div>
+
+          <div class="mini">
+            If you ever change your username/repo name, your GitHub Pages URL changes too.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Save ?ref=... and keep it across pages
+    (function(){
+      const params = new URLSearchParams(location.search);
+      const ref = params.get("ref");
+      if(ref){ localStorage.setItem("hs_ref", ref); }
+      const saved = localStorage.getItem("hs_ref") || "—";
+      const tag = document.getElementById("refTag");
+      if(tag) tag.textContent = "ref: " + saved;
+
+      // Demo auth state
+      const userJson = localStorage.getItem("hs_user");
+      const isAuthed = !!userJson;
+      const navLogin = document.getElementById("navLogin");
+      const navRegister = document.getElementById("navRegister");
+      const navLogout = document.getElementById("navLogout");
+      const ctaLoggedOut = document.getElementById("ctaLoggedOut");
+      const appArea = document.getElementById("appArea");
+      const welcomeLine = document.getElementById("welcomeLine");
+
+      if(isAuthed){
+        navLogin.classList.add("hidden");
+        navRegister.classList.add("hidden");
+        navLogout.classList.remove("hidden");
+        ctaLoggedOut.classList.add("hidden");
+        appArea.classList.remove("hidden");
+        try{
+          const u = JSON.parse(userJson);
+          welcomeLine.textContent = "Welcome, " + (u.name || u.email || "Creator") + ".";
+        }catch(e){}
+      }
+
+      if(navLogout){
+        navLogout.addEventListener("click", () => {
+          localStorage.removeItem("hs_user");
+          location.href = "index.html";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
